@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAJLIS KEMUNCAK MPOB HEBAT 2026 | ZON SELATAN 1</title>
+  
+  <!-- Tailwind CSS & Font Awesome Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Confetti.js -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+  <!-- Firebase SDK Compatibility Version -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --biru-hebat: #1a56b4;
+      --sian-hebat: #00a8cc;
+      --hijau-hebat: #22a053;
+      --jingga-hebat: #f46a06;
+      --latar-gelap: #07192f;
+      --kad-gelap: #0d2847;
+    }
+
+    body {
+      background: linear-gradient(rgba(7, 25, 47, 0.78), rgba(7, 25, 47, 0.86)), url('BACKDROP 1.jpeg'), radial-gradient(circle at 50% 20%, #0d3866 0%, #07192f 100%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .bg-kad { background-color: rgba(13, 40, 71, 0.92); backdrop-filter: blur(8px); }
+    
+    .btn-jingga {
+      background: linear-gradient(135deg, #f46a06 0%, #e05300 100%);
+      color: #ffffff;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-top: 40px solid #f46a06;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+      z-index: 30;
+      transition: transform 0.08s ease-out;
+    }
+
+    .pointer-tick {
+      transform: translateX(-50%) rotate(-14deg);
+    }
+
+    /* Saiz Logo Rasmi yang Lebih Besar & Jelas */
+    .logo-header-box {
+      width: 68px;
+      height: 68px;
+    }
+    @media (min-width: 768px) {
+      .logo-header-box {
+        width: 92px;
+        height: 92px;
+      }
+    }
+
+    /* Animasi Pop-Up Kad Pemenang Meriah */
+    @keyframes popInMeriah {
+      0% { transform: scale(0.4) translateY(30px); opacity: 0; }
+      70% { transform: scale(1.05) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes cahayaEmas {
+      0%, 100% { box-shadow: 0 0 25px rgba(244, 106, 6, 0.7), 0 0 55px rgba(0, 168, 204, 0.45); }
+      50% { box-shadow: 0 0 45px rgba(251, 191, 36, 0.95), 0 0 80px rgba(244, 106, 6, 0.75); }
+    }
+
+    .kad-pemenang-animasi {
+      animation: popInMeriah 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, cahayaEmas 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- ================= BAR NAVIGASI DUA LOGO (SAIZ BESAR) ================= -->
+  <header class="bg-black/60 backdrop-blur-md border-b border-cyan-500/30 px-3 md:px-6 py-3 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 md:gap-4">
+      
+      <!-- LOGO KIRI: LOGO MPOB -->
+      <div class="flex items-center shrink-0">
+        <div class="logo-header-box rounded-full bg-white p-1 border-2 md:border-[3px] border-cyan-400 flex items-center justify-center shadow-xl overflow-hidden">
+          <img src="Logo MPOB.png" alt="Logo MPOB" class="w-full h-full object-contain scale-105" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_MPOB.svg/512px-Logo_MPOB.svg.png'" />
+        </div>
+      </div>
+
+      <!-- BAHAGIAN TENGAH: TAJUK MAJLIS -->
+      <div class="text-center flex-grow px-1">
+        <h1 class="text-sm sm:text-lg md:text-2xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-orange-400 to-green-400 uppercase leading-tight drop-shadow">
+          MAJLIS KEMUNCAK MPOB HEBAT 2026 | ZON SELATAN 1
+        </h1>
+        <p class="text-[11px] sm:text-xs md:text-sm text-cyan-100 font-semibold tracking-wider mt-0.5 hidden sm:block">
+          MPOB Keratong • MPOB Segamat • MPOB Tangkak
+        </p>
+      </div>
+
+      <!-- LOGO KANAN: LOGO MPOB HEBAT@4x.png & BUTANG ADMIN -->
+      <div class="flex items-center gap-2 md:gap-3 shrink-0">
+        <div class="logo-header-box rounded-full bg-white p-1 border-2 md:border-[3px] border-orange-400 flex items-center justify-center shadow-xl overflow-hidden">
+          <img src="Logo MPOB HEBAT@4x.png" alt="Logo MPOB Hebat" class="w-full h-full object-contain scale-105" />
+        </div>
+
+        <button id="btnBukaAdmin" onclick="bukaModalAdmin()" class="btn-jingga px-2.5 md:px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold flex items-center gap-1.5 shadow-lg transition hover:brightness-110 active:scale-95">
+          <i class="fa-solid fa-lock"></i>
+          <span class="hidden md:inline">Urus Setia</span>
+        </button>
+        <button id="btnKeluarAdmin" onclick="keluarAdmin()" class="hidden bg-red-600/80 hover:bg-red-600 text-white px-2.5 md:px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-1.5 shadow-lg transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= PANDANGAN 1: MOD PESERTA (CHECK-IN RSVP) ================= -->
+  <main id="viewPeserta" class="flex-grow flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-kad border-2 border-cyan-500/40 rounded-2xl p-5 sm:p-6 shadow-2xl relative">
+      
+      <!-- Sepanduk Dua Logo Besar di Muka Depan Pendaftaran -->
+      <div class="flex items-center justify-center gap-5 mb-4">
+        <div class="w-24 h-24 rounded-full bg-white p-1.5 border-[3px] border-cyan-400 flex items-center justify-center shadow-lg overflow-hidden">
+          <img src="Logo MPOB.png" alt="Logo MPOB" class="w-full h-full object-contain scale-105" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_MPOB.svg/512px-Logo_MPOB.svg.png'" />
+        </div>
+        <div class="w-24 h-24 rounded-full bg-white p-1.5 border-[3px] border-orange-400 flex items-center justify-center shadow-lg overflow-hidden">
+          <img src="Logo MPOB HEBAT@4x.png" alt="Logo MPOB Hebat" class="w-full h-full object-contain scale-105" />
+        </div>
+      </div>
+
+      <!-- Kad Maklumat Acara & Lokasi -->
+      <div class="bg-black/45 border border-cyan-500/30 rounded-xl p-3.5 mb-4 text-center">
+        <div class="text-xs sm:text-sm font-bold text-orange-400 flex items-center justify-center gap-1.5">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Rabu, 23 Disember 2026</span>
+        </div>
+        <div class="text-[11px] sm:text-xs text-cyan-200 font-semibold mt-0.5 flex items-center justify-center gap-1.5">
+          <i class="fa-regular fa-clock"></i>
+          <span>11.00 Pagi – 2.00 Petang</span>
+        </div>
+        <div class="text-[11px] sm:text-xs text-gray-200 mt-1 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-emerald-400"></i>
+          <span>Seputeh Event Space, Segamat, Johor</span>
+        </div>
+
+        <!-- Kira Detik (Countdown) Menuju Majlis -->
+        <div class="mt-3 pt-2.5 border-t border-cyan-900/70">
+          <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1.5">Kira Detik Majlis Bermula</p>
+          <div id="kotakCountdownMajlis" class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="bg-black/60 border border-cyan-800/80 rounded-lg py-1.5">
+              <span id="cdHari" class="block text-sm sm:text-base font-black text-cyan-300 leading-none">00</span>
+              <span class="text-[9px] text-gray-400 uppercase">Hari</span>
+            </div>
+            <div class="bg-black/60 border border-cyan-800/80 rounded-lg py-1.5">
+              <span id="cdJam" class="block text-sm sm:text-base font-black text-cyan-300 leading-none">00</span>
+              <span class="text-[9px] text-gray-400 uppercase">Jam</span>
+            </div>
+            <div class="bg-black/60 border border-cyan-800/80 rounded-lg py-1.5">
+              <span id="cdMinit" class="block text-sm sm:text-base font-black text-orange-400 leading-none">00</span>
+              <span class="text-[9px] text-gray-400 uppercase">Minit</span>
+            </div>
+            <div class="bg-black/60 border border-cyan-800/80 rounded-lg py-1.5">
+              <span id="cdSaat" class="block text-sm sm:text-base font-black text-emerald-400 leading-none">00</span>
+              <span class="text-[9px] text-gray-400 uppercase">Saat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <span id="badgeStatusPeserta" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2">
+          <i class="fa-solid fa-signal mr-1.5 animate-pulse"></i> Pendaftaran Kehadiran Dibuka
+        </span>
+        <h2 class="text-lg sm:text-xl font-bold text-cyan-300">Daftar Masuk Kehadiran (RSVP)</h2>
+        <p class="text-xs text-gray-300 mt-0.5">Cari dan pilih nama anda untuk masuk ke Roda Cabutan Bertuah</p>
+      </div>
+
+      <!-- MOD 1A: CARIAN PANTAS SENARAI RSVP -->
+      <div id="blokCarianRSVP" class="space-y-3">
+        <div class="relative">
+          <label class="block text-xs font-medium text-gray-200 mb-1">Cari Nama atau No. Kakitangan *</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-cyan-400 text-sm"></i>
+            <input type="text" id="inputCariNama" oninput="tapisSenaraiRSVP(this.value)" autocomplete="off"
+              placeholder="Taip 3 huruf nama anda (cth: Halim, Salmah)..."
+              class="w-full bg-black/50 border border-cyan-700 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:border-orange-400 focus:outline-none" />
+          </div>
+
+          <!-- Keputusan Carian Dropdown -->
+          <div id="senaraiHasilCarian" class="mt-1.5 max-h-48 overflow-y-auto bg-slate-900/95 border border-cyan-600/50 rounded-xl divide-y divide-cyan-950 shadow-xl hidden"></div>
+        </div>
+
+        <!-- Kad Pengesahan Peserta Terpilih -->
+        <div id="kadPesertaTerpilih" class="hidden bg-cyan-950/70 border border-cyan-400/50 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-orange-400 font-bold">Rekod RSVP Ditemui</span>
+              <h3 id="paparNamaPilih" class="text-base font-black text-white leading-snug">-</h3>
+              <p id="paparInfoPilih" class="text-xs text-cyan-200 mt-0.5">-</p>
+            </div>
+            <button type="button" onclick="batalPilihanRSVP()" class="text-xs text-gray-400 hover:text-white underline">Tukar</button>
+          </div>
+
+          <div id="amaranSudahHadir" class="hidden bg-amber-500/20 border border-amber-400 text-amber-200 text-xs p-2.5 rounded-lg flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-amber-400"></i>
+            <span>Nama ini telah disahkan hadir dan sudah berada di dalam Roda Cabutan Bertuah.</span>
+          </div>
+
+          <button type="button" id="btnSahkanRSVP" onclick="sahkanKehadiranRSVP()" class="w-full btn-jingga font-bold py-3 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-2 mt-2">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>SAHKAN KEHADIRAN SAYA</span>
+          </button>
+        </div>
+
+        <div class="pt-2 text-center border-t border-cyan-900/50">
+          <button type="button" onclick="tukarModBorang('manual')" class="text-xs text-cyan-300 hover:text-orange-400 underline">
+            Nama tiada dalam senarai RSVP? Daftar secara manual (Walk-in)
+          </button>
+        </div>
+      </div>
+
+      <!-- MOD 1B: BORANG MANUAL (WALK-IN) -->
+      <form id="formKehadiranManual" onsubmit="hantarKehadiranManual(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-gray-200 mb-1">Nama Penuh *</label>
+          <input type="text" id="namaPesertaManual" required placeholder="Contoh: Mohd Firdaus bin Ramli"
+            class="w-full bg-black/50 border border-cyan-800 rounded-xl px-4 py-2.5 text-sm focus:border-orange-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-200 mb-1">Kategori Peserta *</label>
+          <div class="grid grid-cols-1 gap-2">
+            <label class="flex items-center p-2.5 bg-black/40 border border-cyan-900 rounded-xl cursor-pointer hover:border-cyan-400 text-xs">
+              <input type="radio" name="kategoriManual" value="Staf MPOB" checked class="text-orange-500 focus:ring-0 mr-2 shrink-0" />
+              <span>Staf MPOB</span>
+            </label>
+            <label class="flex items-start p-2.5 bg-black/40 border border-cyan-900 rounded-xl cursor-pointer hover:border-cyan-400 text-xs">
+              <input type="radio" name="kategoriManual" value="Lain-lain (PHBK, Pekerja Pembersihan & Penyelenggaraan)" class="text-orange-500 focus:ring-0 mr-2 mt-0.5 shrink-0" />
+              <span>Lain-lain (PHBK, Pekerja Pembersihan &amp; Penyelenggaraan)</span>
+            </label>
+            <label class="flex items-center p-2.5 bg-black/40 border border-cyan-900 rounded-xl cursor-pointer hover:border-cyan-400 text-xs">
+              <input type="radio" name="kategoriManual" value="Bekas Staf MPOB (Jemputan Khas)" class="text-orange-500 focus:ring-0 mr-2 shrink-0" />
+              <span>Bekas Staf MPOB (Jemputan Khas)</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-200 mb-1">Stesen / Pejabat Bertugas *</label>
+          <select id="stesenPesertaManual" required class="w-full bg-black/50 border border-cyan-800 rounded-xl px-4 py-2.5 text-sm focus:border-orange-400 focus:outline-none">
+            <option value="" disabled selected>-- Sila Pilih Stesen --</option>
+            <option value="MPOB Keratong">MPOB Keratong</option>
+            <option value="MPOB Segamat">MPOB Segamat</option>
+            <option value="MPOB Tangkak">MPOB Tangkak</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btnHantarManual" class="w-full btn-jingga font-bold py-3 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check-circle"></i>
+          <span>SAHKAN KEHADIRAN WALK-IN</span>
+        </button>
+
+        <div class="text-center">
+          <button type="button" onclick="tukarModBorang('rsvp')" class="text-xs text-cyan-300 underline">
+            &larr; Kembali ke Carian Senarai RSVP
+          </button>
+        </div>
+      </form>
+
+      <!-- NOTIS BERJAYA -->
+      <div id="notisBerjaya" class="hidden text-center py-6">
+        <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 border border-emerald-400 rounded-full flex items-center justify-center mx-auto text-2xl mb-3">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">Kehadiran Berjaya Direkod!</h3>
+        <p id="teksNamaBerjaya" class="text-sm font-bold text-cyan-300 mt-1"></p>
+        <p class="text-xs text-gray-300 mt-1">Nama anda telah dimasukkan ke dalam Roda Cabutan Bertuah.</p>
+        <button onclick="daftarLagi()" class="mt-4 text-xs text-orange-400 underline">Sahkan kehadiran peserta lain</button>
+      </div>
+
+      <!-- NOTIS DITUTUP -->
+      <div id="notisTutup" class="hidden text-center py-6">
+        <div class="w-16 h-16 bg-red-500/20 text-red-400 border border-red-400 rounded-full flex items-center justify-center mx-auto text-2xl mb-3">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">Pendaftaran Telah Ditutup</h3>
+        <p class="text-xs text-gray-300 mt-1">Masa pendaftaran kehadiran telah tamat. Acara cabutan bertuah sedang berlangsung di pentas utama.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PANDANGAN 2: MOD PENTAS & ADMIN ================= -->
+  <main id="viewAdmin" class="hidden flex-grow p-4 md:p-6 max-w-7xl mx-auto w-full">
+    
+    <!-- Bar Kawalan Pentas -->
+    <div class="bg-black/60 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-4 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      
+      <!-- Tetapan Kuota Hadiah (3/12) -->
+      <div class="md:col-span-3 flex items-center space-x-3 bg-black/40 p-2.5 rounded-xl border border-cyan-900">
+        <div class="w-9 h-9 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-gift"></i>
+        </div>
+        <div>
+          <label class="text-[11px] text-gray-300 block">Kuota Hadiah Semasa</label>
+          <div class="flex items-center space-x-1.5">
+            <input type="number" id="inputHadCabutan" value="40" min="1" max="500" onchange="kemaskiniHadCabutan(this.value)"
+              class="w-16 bg-black/60 border border-orange-500 rounded px-2 py-0.5 text-orange-400 font-bold text-xs text-center focus:outline-none" />
+            <span class="text-xs text-gray-400">Pemenang</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kawalan Pendaftaran & Pemasa (5/12) -->
+      <div class="md:col-span-5 bg-black/40 p-2.5 rounded-xl border border-cyan-900 flex flex-col justify-center">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center space-x-2">
+            <span class="text-[11px] text-gray-300">Pendaftaran:</span>
+            <button id="btnTogglePendaftaran" onclick="tukarStatusPendaftaran()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-0.5 rounded text-[11px] font-bold transition">
+              Dibuka
+            </button>
+          </div>
+          <div id="kotakTimer" class="hidden text-[11px] font-mono text-orange-400 bg-orange-500/20 px-2 py-0.5 rounded border border-orange-500/40">
+            <i class="fa-solid fa-clock mr-1 animate-spin"></i><span id="labelTimer">00:00</span>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-1.5">
+          <span class="text-[10px] text-gray-400">Tutup Auto:</span>
+          <button onclick="setPemasa(30)" class="bg-gray-800 hover:bg-cyan-600 text-cyan-300 hover:text-white px-2 py-0.5 rounded text-[10px] border border-cyan-500/30 transition">
+            30 Minit
+          </button>
+          <button onclick="setPemasa(60)" class="bg-gray-800 hover:bg-cyan-600 text-cyan-300 hover:text-white px-2 py-0.5 rounded text-[10px] border border-cyan-500/30 transition">
+            1 Jam
+          </button>
+          <button id="btnBatalTimer" onclick="batalPemasa()" class="hidden bg-red-900/60 hover:bg-red-700 text-red-200 px-2 py-0.5 rounded text-[10px] border border-red-500/40 transition">
+            Batal
+          </button>
+        </div>
+      </div>
+
+      <!-- Butang Kehadiran, Bunyi, QR & Tindakan Pantas (4/12) -->
+      <div class="md:col-span-4 flex items-center justify-end flex-wrap gap-1.5">
+        <button id="btnToggleBunyi" onclick="tukarBunyi()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 shadow" title="Hidup/Matikan Kesan Bunyi">
+          <i id="ikonBunyi" class="fa-solid fa-volume-high"></i>
+        </button>
+        <button onclick="bukaModalKehadiran()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 shadow">
+          <i class="fa-solid fa-clipboard-user"></i>
+          <span>Hadir (<span id="totalHadirBadge">0</span>/107)</span>
+        </button>
+        <button onclick="bukaModalPosterQR()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 shadow">
+          <i class="fa-solid fa-qrcode"></i>
+          <span>Poster QR</span>
+        </button>
+        <button onclick="janaPesertaDemo()" class="btn-jingga px-2.5 py-1.5 rounded-lg text-xs font-semibold shadow hover:brightness-110" title="Isi 15 Sampel RSVP untuk Ujian">
+          <i class="fa-solid fa-vial"></i> +15
+        </button>
+        <button onclick="sahPadamSemua()" class="bg-red-700 hover:bg-red-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold shadow" title="Reset Data">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bahagian Roda & Pemenang -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 bg-kad border-2 border-cyan-500/40 rounded-3xl p-6 shadow-2xl flex flex-col items-center relative">
+        <div class="flex items-center justify-between w-full mb-4">
+          <div>
+            <h2 class="text-xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-orange-400">RODA CABUTAN BERTUAH</h2>
+            <p class="text-xs text-gray-300">Tekan butang atau klik Tetikus Wayarles / Spacebar untuk memutar roda</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-gray-400 block">Kemajuan Cabutan</span>
+            <span id="kaunterPemenang" class="text-lg font-black text-orange-400">0 / 40</span>
+          </div>
+        </div>
+
+        <div class="relative my-4 flex items-center justify-center">
+          <div id="jarumPenunjuk" class="wheel-pointer"></div>
+          <canvas id="rodaCanvas" width="480" height="480" class="max-w-full rounded-full shadow-2xl border-4 border-cyan-400/80 bg-black/50"></canvas>
+        </div>
+
+        <div class="mt-4 w-full flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="btnPutar" onclick="putarRoda()" class="btn-jingga px-8 py-3.5 rounded-2xl font-black text-lg md:text-xl tracking-wider shadow-xl hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-3">
+            <i class="fa-solid fa-play"></i>
+            <span>PUTAR SEKARANG</span>
+          </button>
+        </div>
+
+        <div class="mt-3 text-xs text-gray-400 flex items-center gap-2">
+          <i class="fa-solid fa-users text-cyan-400"></i>
+          <span>Jumlah Peserta Layak: <strong id="jumlahLayak" class="text-cyan-300">0</strong> orang</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-kad border-2 border-cyan-500/40 rounded-3xl p-6 shadow-2xl h-full flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-cyan-800 mb-3">
+          <h3 class="font-bold text-orange-400 flex items-center gap-2 text-base">
+            <i class="fa-solid fa-trophy text-orange-400"></i>
+            <span>Senarai Pemenang</span>
+          </h3>
+          <button onclick="eksportCSV()" class="text-xs bg-gray-800 hover:bg-gray-700 text-cyan-300 px-2.5 py-1 rounded border border-cyan-500/30">
+            <i class="fa-solid fa-download mr-1"></i> Eksport
+          </button>
+        </div>
+
+        <div id="senaraiPemenang" class="space-y-2 overflow-y-auto max-h-[460px] pr-1">
+          <div class="text-center py-10 text-gray-500 text-xs italic">
+            Belum ada cabutan dilakukan.<br/>Putar roda untuk memilih pemenang pertama!
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= MODAL SENARAI KEHADIRAN (HADIR & BELUM HADIR) ================= -->
+  <div id="modalKehadiran" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-kad border border-cyan-500/40 rounded-3xl p-6 max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl relative">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-cyan-800">
+        <div>
+          <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Rekod Kehadiran &amp; Semakan RSVP</span>
+          </h3>
+          <p class="text-xs text-gray-300">
+            Sudah Daftar Masuk: <strong id="totalKehadiranTeks" class="text-emerald-400">0</strong> Orang | 
+            Belum Tiba (RSVP): <strong id="totalBelumHadirTeks" class="text-orange-400">107</strong> Orang
+          </p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="eksportKehadiranCSV()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1">
+            <i class="fa-solid fa-file-excel"></i> Eksport Hadir (CSV)
+          </button>
+          <button onclick="tutupModalKehadiran()" class="text-gray-400 hover:text-white text-lg px-2">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Pilihan Paparan Jadual -->
+      <div class="flex gap-2 mt-3">
+        <button id="tabSudahHadir" onclick="tukarTabKehadiran('hadir')" class="bg-cyan-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+          Sudah Check-In (<span id="countTabHadir">0</span>)
+        </button>
+        <button id="tabBelumHadir" onclick="tukarTabKehadiran('belum')" class="bg-black/50 text-gray-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-900">
+          Belum Check-In (<span id="countTabBelum">107</span>)
+        </button>
+      </div>
+
+      <div class="overflow-y-auto flex-grow my-3 border border-cyan-900 rounded-xl">
+        <table class="w-full text-left text-xs text-gray-200">
+          <thead class="bg-black/60 text-cyan-300 sticky top-0 border-b border-cyan-900">
+            <tr>
+              <th class="p-2.5 text-center w-12">Bil</th>
+              <th class="p-2.5">Nama Penuh</th>
+              <th class="p-2.5">Kategori</th>
+              <th class="p-2.5">Stesen / Pejabat</th>
+              <th class="p-2.5 text-center">Status / Masa</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyKehadiran" class="divide-y divide-gray-800"></tbody>
+        </table>
+      </div>
+
+      <div class="pt-1 text-right">
+        <button onclick="tutupModalKehadiran()" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-1.5 rounded-xl text-xs">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL POSTER QR CODE (LOGO BESAR) ================= -->
+  <div id="modalPosterQR" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white text-gray-900 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl relative">
+      <button onclick="tutupModalPosterQR()" class="absolute top-4 right-4 text-gray-500 hover:text-black text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center justify-center gap-5 mb-3">
+        <div class="flex items-center justify-center" style="width: 88px; height: 88px;">
+          <img src="Logo MPOB.png" alt="Logo MPOB" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_MPOB.svg/512px-Logo_MPOB.svg.png'" />
+        </div>
+        <div class="flex items-center justify-center" style="width: 88px; height: 88px;">
+          <img src="Logo MPOB HEBAT@4x.png" alt="Logo MPOB Hebat" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <h3 class="text-sm font-black tracking-tight text-blue-950 uppercase leading-snug">
+        MAJLIS KEMUNCAK MPOB HEBAT 2026<br><span class="text-orange-600 font-bold">ZON SELATAN 1</span>
+      </h3>
+      <p class="text-[11px] text-gray-700 font-semibold mt-1">Rabu, 23 Disember 2026 • 11.00 Pagi – 2.00 Petang</p>
+      <p class="text-[10px] text-gray-500 mb-3">Seputeh Event Space, Segamat, Johor</p>
+
+      <div id="qrcode" class="flex justify-center p-3 bg-white border-2 border-blue-900 rounded-2xl mx-auto shadow-inner w-56 h-56 items-center"></div>
+
+      <p class="text-[10px] text-gray-500 mt-3 break-all font-mono" id="teksURL"></p>
+
+      <div class="mt-4 flex gap-2">
+        <button onclick="salinLink()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold py-2 rounded-xl transition">
+          <i class="fa-solid fa-copy mr-1"></i> Salin Link
+        </button>
+        <button onclick="window.print()" class="flex-1 bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold py-2 rounded-xl transition">
+          <i class="fa-solid fa-print mr-1"></i> Cetak
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PIN ADMIN ================= -->
+  <div id="modalAdmin" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-kad border border-cyan-500/40 rounded-2xl p-6 max-w-xs w-full shadow-2xl text-center">
+      <div class="w-12 h-12 bg-orange-500/20 text-orange-400 border border-orange-400 rounded-full flex items-center justify-center mx-auto text-xl mb-3">
+        <i class="fa-solid fa-key"></i>
+      </div>
+      <h3 class="text-base font-bold text-white mb-1">Pengesahan Urus Setia</h3>
+      <p class="text-xs text-gray-400 mb-4">Masukkan nombor PIN untuk akses</p>
+
+      <input type="password" id="inputPIN" placeholder="PIN Keselamatan" maxlength="6"
+        class="w-full bg-black/60 border border-gray-600 rounded-xl px-3 py-2 text-center text-lg tracking-widest text-orange-400 mb-4 focus:outline-none focus:border-orange-400" />
+
+      <div class="flex gap-2">
+        <button onclick="tutupModalAdmin()" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-xl text-xs">Batal</button>
+        <button onclick="sahkanPIN()" class="flex-1 btn-jingga font-bold py-2 rounded-xl text-xs">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PEMENANG BERTUAH (ANIMASI MERIAH) ================= -->
+  <div id="modalPemenang" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div id="kadPemenangUtama" class="bg-kad border-[3px] border-amber-400 rounded-3xl p-6 md:p-9 max-w-md w-full text-center relative kad-pemenang-animasi">
+      <div class="flex justify-center items-center gap-2 text-amber-400 text-xs mb-2">
+        <i class="fa-solid fa-star animate-spin"></i>
+        <span class="uppercase tracking-widest font-extrabold">TAHNIAH PEMENANG BERTUAH!</span>
+        <i class="fa-solid fa-star animate-spin"></i>
+      </div>
+
+      <div class="w-24 h-24 bg-gradient-to-br from-amber-400/30 to-orange-500/30 text-amber-300 border-2 border-amber-400 rounded-full flex items-center justify-center mx-auto text-4xl mb-4 shadow-xl animate-bounce">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+
+      <span id="labelCabutanKe" class="text-xs uppercase tracking-widest font-bold text-orange-300 bg-orange-500/20 px-4 py-1 rounded-full border border-orange-500/40">
+        Cabutan Bertuah #1
+      </span>
+
+      <h3 id="pemenangNama" class="text-2xl md:text-3xl font-black text-white mt-4 mb-1.5 drop-shadow">Nama Pemenang</h3>
+      <p id="pemenangKategori" class="text-sm font-bold text-cyan-300">Staf MPOB</p>
+      <p id="pemenangStesen" class="text-xs text-gray-200 mt-0.5">MPOB Keratong</p>
+
+      <button onclick="tutupModalPemenang()" class="mt-7 w-full btn-jingga font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition text-sm tracking-wide">
+        <i class="fa-solid fa-check mr-1.5"></i> SIMPAN & TERUSKAN
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= LOGIK JAVASCRIPT ================= -->
+  <script>
+    /* =========================================================
+       1. PANGKALAN DATA SENARAI RSVP HADIR (107 PESERTA UNIK)
+       ========================================================= */
+    const SENARAI_RSVP_HADIR = [
+      {"nama": "Salmah binti Awang Jusoh", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Mohd Ghazali Ishak", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02936"},
+      {"nama": "Amirul Fahmi bin Mohamad Yusof", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Maliki bin Omar", "kategori": "Bekas Staf MPOB (Jemputan Khas)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Wan Nooraida Wan Mohamed", "kategori": "Bekas Staf MPOB (Jemputan Khas)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Ibrahim bin Salleh", "kategori": "Bekas Staf MPOB (Jemputan Khas)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Jamaludin bin Bohari", "kategori": "Bekas Staf MPOB (Jemputan Khas)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Mohammad Salleh bin Ibrahim", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02914"},
+      {"nama": "Mohd Fairdaus bin Hamzah", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K02369"},
+      {"nama": "Mohammad Ammar bin Zabri", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K83096"},
+      {"nama": "Muhammad Fadzli bin Tajul Arif", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82602"},
+      {"nama": "Muhammad Faris bin Abdullah", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02915"},
+      {"nama": "Mohd Aznan bin Shaharudin", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K81287"},
+      {"nama": "Muhammad Hazlan", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02897"},
+      {"nama": "Faizol Eires bin Abdul Majid", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Mohamad Irwan bin Shahidan", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Muhammad Ashraff bin Ismail", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Mohd Firdaus bin Hassan", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Jalil bin Sokor", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02085"},
+      {"nama": "Zulkhairi bin Saini", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03120"},
+      {"nama": "Wan Kamaruzzaman bin Wan Jusoh", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03050"},
+      {"nama": "Siti Saidah binti Indra Shahdi", "kategori": "Lain-lain (Pekerja Pembersihan)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Kasuma bin Hassan", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03067"},
+      {"nama": "Saipulnizam bin Tomin", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03066"},
+      {"nama": "Muhammad Fath Fauzan bin Ishak", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82944"},
+      {"nama": "Zainal Azhar bin Tajudin", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02621"},
+      {"nama": "Norli bin Ismail", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02167"},
+      {"nama": "Mohd Affandi bin Lan", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K02368"},
+      {"nama": "Nur Atikah binti Ibrahim", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02754"},
+      {"nama": "Mohd Fauzi B Maasoom", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03048"},
+      {"nama": "Mohd Fakhrur Razi bin Zaharudin", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K82681"},
+      {"nama": "Mohd Norhisham bin Ahmad", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K02569"},
+      {"nama": "Baharon bin Ngah", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02912"},
+      {"nama": "Mohamad Shukeri bin Abd Rahman", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02082"},
+      {"nama": "Mohd Muwazib Anuar", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02959"},
+      {"nama": "Mohd Yasin bin Abdul Azit", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K80923"},
+      {"nama": "Nurul Sahira binti Noor Khalim", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K83019"},
+      {"nama": "Mohamad Norfaizi bin Mohamad Nor", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K81649"},
+      {"nama": "Nur Annisa binti Fadail", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K02337"},
+      {"nama": "Rohaidi bin Said", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K02365"},
+      {"nama": "Ekhwan bin Abu Hasan", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K03165"},
+      {"nama": "Fazlee bin Mohamad", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K02837"},
+      {"nama": "Mariana binti Mohamad", "kategori": "Lain-lain (Pekerja Pembersihan)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Raiha Idayu Mat Isa", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Siti Nuraini binti Yaziz", "kategori": "Lain-lain (Pekerja Pembersihan)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Azlan bin Ramli", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K01274"},
+      {"nama": "Faizah Nor Saila binti Muhammad Alias", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K81622"},
+      {"nama": "Mohd Arfazir bin Mispan", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03147"},
+      {"nama": "Mohd Azlan bin Mohamed Noh", "kategori": "Staf MPOB", "stesen": "MPOB Tangkak", "noKakitangan": "K02486"},
+      {"nama": "Jahrul Azman bin Arsad", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K01284"},
+      {"nama": "Suhaimi bin Yusuf", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03129"},
+      {"nama": "Mohamad Najib bin Abdullah", "kategori": "Lain-lain (Pekerja Penyelenggaraan)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Mohd Khairul Adnan bin Awang Hamat", "kategori": "Lain-lain (Pekerja Penyelenggaraan)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Mohd Zulkifly bin Mustapha", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02989"},
+      {"nama": "Mohd Shahir bin Ismail", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02996"},
+      {"nama": "Muhammad Rahimi bin Ab Rahim", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K81696"},
+      {"nama": "Abdul Halim bin Mulyadi", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K81393"},
+      {"nama": "Sharul Akmal bin Sawal", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K82899"},
+      {"nama": "Mohd Hazli bin Hashim", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K81829"},
+      {"nama": "Tumisah Ahmed", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K02895"},
+      {"nama": "Mohamad Azezurin Shah bin Ab Jabal", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02149"},
+      {"nama": "Suhaili binti Che Kamal", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03024"},
+      {"nama": "Ridzuan bin Mohd Jani", "kategori": "Lain-lain (PHBK)", "stesen": "MPOB Keratong", "noKakitangan": ""},
+      {"nama": "Hazizi bin Hamzah", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03049"},
+      {"nama": "Nor Azwani Abu Bakar", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02729"},
+      {"nama": "Norsilawati binti So'Id", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02911"},
+      {"nama": "Abdullah bin Wahab", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02625"},
+      {"nama": "Mohamad Khairudin bin Zulkifle", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K81883"},
+      {"nama": "Mohamad Yusof bin Kamisan", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K00980"},
+      {"nama": "Ahmad Johan bin Mohamed Zahari", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02991"},
+      {"nama": "Nur Muhaimin bin Hasram", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82207"},
+      {"nama": "Mohd Fazil bin Ghazali", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03015"},
+      {"nama": "Nur Aqilah binti Suwindar", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K82920"},
+      {"nama": "Syazwan bin Sazali", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K82492"},
+      {"nama": "Azman bin Jamal", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03047"},
+      {"nama": "Mohamad Shahri bin Samuri", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82601"},
+      {"nama": "Mohd Asri bin Abd Rawi", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K01121"},
+      {"nama": "Adibah Nur binti Suhaimi", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82345"},
+      {"nama": "Mohd Rizalman bin Rosni", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02724"},
+      {"nama": "Mohd Amar bin Norman", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K81826"},
+      {"nama": "Faridah binti Mat Husin", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02656"},
+      {"nama": "Mohd Badrun bin Asruri", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02937"},
+      {"nama": "Raha binti Kamre", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K01154"},
+      {"nama": "Mohd Khairil bin Rusly", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02935"},
+      {"nama": "Mohd Ezamuddin bin Tapri", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02476"},
+      {"nama": "Nurafitda Nawawi", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K81775"},
+      {"nama": "'Abidah binti Md Noh", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03029"},
+      {"nama": "Nur Afifah binti Khoirul Sukrun", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82862"},
+      {"nama": "Mat Tarmizi Sahuri bin Mohd Noh", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K80371"},
+      {"nama": "Mohd Razali bin Abd Rohim", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03046"},
+      {"nama": "Nazri bin Abu Bakar", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03073"},
+      {"nama": "Muhamad Azraf bin Johana", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02427"},
+      {"nama": "Rosnani binti Abd.Rahim", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K80375"},
+      {"nama": "Muhamad Rasyiid bin Muhamad Lizar", "kategori": "Staf MPOB", "stesen": "MPOB Segamat", "noKakitangan": "K82299"},
+      {"nama": "Abdul Halim bin Abd Rani", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02083"},
+      {"nama": "Munazira binti Musa", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03103"},
+      {"nama": "Abdul Halim bin Ibrahim", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02520"},
+      {"nama": "Syamimi binti Abdul Razak", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K81942"},
+      {"nama": "Fauziah bt Salam", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02831"},
+      {"nama": "Muhammad Hadi bin Mohd Zan", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K82848"},
+      {"nama": "Muhammad Aizat Fakri bin Saidi", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K81753"},
+      {"nama": "Mahanum binti Md Saad", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02250"},
+      {"nama": "Mohd Fathil Kamel bin Mt Akhir", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K81598"},
+      {"nama": "Raze binti Jamaludin", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02081"},
+      {"nama": "Ramlee bin Abdullah", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02990"},
+      {"nama": "Mohd Azman bin Mohd Jaya", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K03138"},
+      {"nama": "Zulkifli Wahab", "kategori": "Staf MPOB", "stesen": "MPOB Keratong", "noKakitangan": "K02510"}
+    ];
+
+    /* =========================================================
+       2. KONFIGURASI FIREBASE
+       ========================================================= */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZEeSY9474GMLBBTrOhbokdwvxJycnqM",
+      authDomain: "mpob-hebat-2026---kemuncak.firebaseapp.com",
+      databaseURL: "https://mpob-hebat-2026---kemuncak-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mpob-hebat-2026---kemuncak",
+      storageBucket: "mpob-hebat-2026---kemuncak.firebasestorage.app",
+      messagingSenderId: "451809380830",
+      appId: "1:451809380830:web:fc8c2474d761e2d0ac354f",
+      measurementId: "G-TL6KX8XQNK"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let senaraiPeserta = [];
+    let senaraiPemenang = [];
+    let pesertaDipilihRSVP = null;
+    let tabKehadiranSemasa = 'hadir';
+    let kuotaHadiah = 40;
+    let pendaftaranBuka = true;
+    let sedangPutar = false;
+    let sudutSemasa = 0;
+    const PIN_ADMIN = "2026";
+    let pemasaInterval = null;
+    let bunyiAktif = true;
+    let audioCtx = null;
+
+    const warnaSegmen = [
+      "#1a56b4", "#00a8cc", "#22a053", "#f46a06",
+      "#0d3866", "#008da6", "#1a7e41", "#e05300"
+    ];
+
+    /* =========================================================
+       3. KESAN BUNYI PENTAS (WEB AUDIO API — TANPA FAIL LUAR)
+       ========================================================= */
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function mainBunyiDetik() {
+      if (!bunyiAktif) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.045);
+
+      gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+
+      // Animasi getaran jarum penunjuk
+      const jarum = document.getElementById("jarumPenunjuk");
+      if (jarum) {
+        jarum.classList.add("pointer-tick");
+        setTimeout(() => jarum.classList.remove("pointer-tick"), 65);
+      }
+    }
+
+    function mainBunyiKemenangan() {
+      if (!bunyiAktif) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      // Melodi fanfare meriah (C5 - E5 - G5 - C6) + tepukan sintetik
+      const nota = [
+        { freq: 523.25, mula: 0.00, dur: 0.14 },
+        { freq: 659.25, mula: 0.13, dur: 0.14 },
+        { freq: 783.99, mula: 0.26, dur: 0.14 },
+        { freq: 1046.50, mula: 0.39, dur: 0.55 }
+      ];
+
+      nota.forEach(n => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(n.freq, audioCtx.currentTime + n.mula);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + n.mula);
+        gain.gain.linearRampToValueAtTime(0.25, audioCtx.currentTime + n.mula + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + n.mula + n.dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + n.mula);
+        osc.stop(audioCtx.currentTime + n.mula + n.dur + 0.02);
+      });
+
+      // Bunyi sorakan / tepukan ringkas (white noise burst)
+      const bufferSize = audioCtx.sampleRate * 1.4;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+      }
+
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1100;
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.28, audioCtx.currentTime + 0.2);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.55);
+
+      whiteNoise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      whiteNoise.start(audioCtx.currentTime + 0.2);
+    }
+
+    function tukarBunyi() {
+      bunyiAktif = !bunyiAktif;
+      const btn = document.getElementById("btnToggleBunyi");
+      const ikon = document.getElementById("ikonBunyi");
+      if (bunyiAktif) {
+        initAudio();
+        btn.className = "bg-emerald-700 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 shadow";
+        ikon.className = "fa-solid fa-volume-high";
+      } else {
+        btn.className = "bg-gray-700 hover:bg-gray-600 text-gray-300 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 shadow";
+        ikon.className = "fa-solid fa-volume-xmark";
+      }
+    }
+
+    /* =========================================================
+       4. KIRA DETIK MAJLIS (23 DIS 2026, 11:00 PAGI)
+       ========================================================= */
+    const tarikhMajlis = new Date("2026-12-23T11:00:00+08:00").getTime();
+
+    function kemaskiniCountdownMajlis() {
+      const baki = tarikhMajlis - Date.now();
+      const kotak = document.getElementById("kotakCountdownMajlis");
+      if (!kotak) return;
+
+      if (baki <= 0) {
+        kotak.innerHTML = `<div class="col-span-4 py-2 text-xs font-bold text-emerald-400"><i class="fa-solid fa-star mr-1"></i> MAJLIS SEDANG BERLANGSUNG</div>`;
+        return;
+      }
+
+      const hari = Math.floor(baki / (1000 * 60 * 60 * 24));
+      const jam = Math.floor((baki % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minit = Math.floor((baki % (1000 * 60 * 60)) / (1000 * 60));
+      const saat = Math.floor((baki % (1000 * 60)) / 1000);
+
+      document.getElementById("cdHari").innerText = hari.toString().padStart(2, "0");
+      document.getElementById("cdJam").innerText = jam.toString().padStart(2, "0");
+      document.getElementById("cdMinit").innerText = minit.toString().padStart(2, "0");
+      document.getElementById("cdSaat").innerText = saat.toString().padStart(2, "0");
+    }
+    setInterval(kemaskiniCountdownMajlis, 1000);
+
+    /* =========================================================
+       5. LISTENERS FIREBASE
+       ========================================================= */
+    db.ref("peserta").on("value", (snapshot) => {
+      senaraiPeserta = [];
+      const data = snapshot.val();
+      if (data) {
+        Object.keys(data).forEach(id => {
+          senaraiPeserta.push({ id, ...data[id] });
+        });
+      }
+      document.getElementById("totalHadirBadge").innerText = senaraiPeserta.length;
+      kemaskiniJadualKehadiran();
+      kemaskiniPaparanPesertaDanRoda();
+    });
+
+    db.ref("pemenang").on("value", (snapshot) => {
+      senaraiPemenang = [];
+      const data = snapshot.val();
+      if (data) {
+        Object.keys(data).forEach(id => {
+          senaraiPemenang.push({ id, ...data[id] });
+        });
+        senaraiPemenang.sort((a,b) => a.giliran - b.giliran);
+      }
+      kemaskiniPaparanPemenang();
+      kemaskiniPaparanPesertaDanRoda();
+    });
+
+    db.ref("tetapan").on("value", (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        if (data.kuotaHadiah !== undefined) {
+          kuotaHadiah = parseInt(data.kuotaHadiah);
+          document.getElementById("inputHadCabutan").value = kuotaHadiah;
+        }
+        if (data.pendaftaranBuka !== undefined) {
+          pendaftaranBuka = data.pendaftaranBuka;
+          kemaskiniStatusPendaftaranUI();
+        }
+        if (data.tamatPemasa !== undefined) {
+          kendalikanPemasaFirebase(data.tamatPemasa);
+        }
+      }
+      kemaskiniPenunjukKuota();
+    });
+
+    /* =========================================================
+       6. LOGIK CARIAN & DAFTAR MASUK RSVP
+       ========================================================= */
+    function tapisSenaraiRSVP(kataKunci) {
+      const kontena = document.getElementById("senaraiHasilCarian");
+      const q = kataKunci.trim().toLowerCase();
+
+      if (q.length < 2) {
+        kontena.classList.add("hidden");
+        kontena.innerHTML = "";
+        return;
+      }
+
+      const padanan = SENARAI_RSVP_HADIR.filter(item => 
+        item.nama.toLowerCase().includes(q) || 
+        (item.noKakitangan && item.noKakitangan.toLowerCase().includes(q))
+      );
+
+      kontena.classList.remove("hidden");
+
+      if (padanan.length === 0) {
+        kontena.innerHTML = `<div class="p-3 text-xs text-gray-400 text-center">Tiada nama padan ditemui. Sila cuba ejaan lain atau pilih daftar manual.</div>`;
+        return;
+      }
+
+      const namaSudahHadir = new Set(senaraiPeserta.map(p => p.nama.toLowerCase()));
+
+      kontena.innerHTML = padanan.map((item) => {
+        const sudah = namaSudahHadir.has(item.nama.toLowerCase());
+        return `
+          <button type="button" onclick='pilihRekodRSVP(${JSON.stringify(item).replace(/'/g, "&#39;")})'
+            class="w-full text-left p-2.5 hover:bg-cyan-900/50 transition flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">${item.nama} ${item.noKakitangan ? `<span class="text-cyan-400 font-mono">(${item.noKakitangan})</span>` : ''}</p>
+              <p class="text-[10px] text-gray-300">${item.kategori} • ${item.stesen}</p>
+            </div>
+            ${sudah ? `<span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded shrink-0">Sudah Hadir</span>` : `<span class="text-[10px] text-orange-400 font-semibold shrink-0">Pilih &rarr;</span>`}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pilihRekodRSVP(item) {
+      pesertaDipilihRSVP = item;
+      document.getElementById("senaraiHasilCarian").classList.add("hidden");
+      document.getElementById("inputCariNama").value = item.nama;
+
+      document.getElementById("paparNamaPilih").innerText = item.nama + (item.noKakitangan ? ` (${item.noKakitangan})` : '');
+      document.getElementById("paparInfoPilih").innerText = `${item.kategori} • ${item.stesen}`;
+
+      const sudahHadir = senaraiPeserta.some(p => p.nama.toLowerCase() === item.nama.toLowerCase());
+      const amaran = document.getElementById("amaranSudahHadir");
+      const btn = document.getElementById("btnSahkanRSVP");
+
+      if (sudahHadir) {
+        amaran.classList.remove("hidden");
+        btn.classList.add("hidden");
+      } else {
+        amaran.classList.add("hidden");
+        btn.classList.remove("hidden");
+      }
+
+      document.getElementById("kadPesertaTerpilih").classList.remove("hidden");
+    }
+
+    function batalPilihanRSVP() {
+      pesertaDipilihRSVP = null;
+      document.getElementById("kadPesertaTerpilih").classList.add("hidden");
+      document.getElementById("inputCariNama").value = "";
+      document.getElementById("inputCariNama").focus();
+    }
+
+    function sahkanKehadiranRSVP() {
+      if (!pendaftaranBuka) {
+        alert("Pendaftaran kehadiran telah ditutup oleh urus setia.");
+        return;
+      }
+      if (!pesertaDipilihRSVP) return;
+
+      const btn = document.getElementById("btnSahkanRSVP");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Mengesahkan...`;
+
+      db.ref("peserta").push({
+        nama: pesertaDipilihRSVP.nama,
+        kategori: pesertaDipilihRSVP.kategori,
+        stesen: pesertaDipilihRSVP.stesen,
+        noKakitangan: pesertaDipilihRSVP.noKakitangan || "",
+        jenisDaftar: "RSVP",
+        masaDaftar: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+      }).then(() => {
+        document.getElementById("blokCarianRSVP").classList.add("hidden");
+        document.getElementById("teksNamaBerjaya").innerText = pesertaDipilihRSVP.nama;
+        document.getElementById("notisBerjaya").classList.remove("hidden");
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check-circle"></i> SAHKAN KEHADIRAN SAYA`;
+      }).catch((err) => {
+        alert("Ralat sambungan: " + err.message);
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check-circle"></i> SAHKAN KEHADIRAN SAYA`;
+      });
+    }
+
+    function tukarModBorang(mod) {
+      if (mod === 'manual') {
+        document.getElementById("blokCarianRSVP").classList.add("hidden");
+        document.getElementById("formKehadiranManual").classList.remove("hidden");
+      } else {
+        document.getElementById("formKehadiranManual").classList.add("hidden");
+        document.getElementById("blokCarianRSVP").classList.remove("hidden");
+      }
+    }
+
+    function hantarKehadiranManual(e) {
+      e.preventDefault();
+      if (!pendaftaranBuka) {
+        alert("Pendaftaran kehadiran telah ditutup oleh urus setia.");
+        return;
+      }
+
+      const nama = document.getElementById("namaPesertaManual").value.trim();
+      const stesen = document.getElementById("stesenPesertaManual").value;
+      const kategori = document.querySelector('input[name="kategoriManual"]:checked').value;
+
+      if (!nama || !stesen) return;
+
+      const btn = document.getElementById("btnHantarManual");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Menyimpan...`;
+
+      db.ref("peserta").push({
+        nama: nama,
+        kategori: kategori,
+        stesen: stesen,
+        jenisDaftar: "Walk-in",
+        masaDaftar: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+      }).then(() => {
+        document.getElementById("formKehadiranManual").classList.add("hidden");
+        document.getElementById("teksNamaBerjaya").innerText = nama;
+        document.getElementById("notisBerjaya").classList.remove("hidden");
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check-circle"></i> SAHKAN KEHADIRAN WALK-IN`;
+      }).catch((err) => {
+        alert("Ralat sambungan: " + err.message);
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check-circle"></i> SAHKAN KEHADIRAN WALK-IN`;
+      });
+    }
+
+    function daftarLagi() {
+      pesertaDipilihRSVP = null;
+      document.getElementById("inputCariNama").value = "";
+      document.getElementById("kadPesertaTerpilih").classList.add("hidden");
+      document.getElementById("formKehadiranManual").reset();
+      document.getElementById("formKehadiranManual").classList.add("hidden");
+      document.getElementById("notisBerjaya").classList.add("hidden");
+      document.getElementById("blokCarianRSVP").classList.remove("hidden");
+    }
+
+    /* =========================================================
+       7. MODAL KEHADIRAN (SUDAH HADIR & BELUM HADIR)
+       ========================================================= */
+    function bukaModalKehadiran() {
+      kemaskiniJadualKehadiran();
+      document.getElementById("modalKehadiran").classList.remove("hidden");
+    }
+
+    function tutupModalKehadiran() {
+      document.getElementById("modalKehadiran").classList.add("hidden");
+    }
+
+    function tukarTabKehadiran(tab) {
+      tabKehadiranSemasa = tab;
+      const btnHadir = document.getElementById("tabSudahHadir");
+      const btnBelum = document.getElementById("tabBelumHadir");
+
+      if (tab === 'hadir') {
+        btnHadir.className = "bg-cyan-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold";
+        btnBelum.className = "bg-black/50 text-gray-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-900";
+      } else {
+        btnBelum.className = "bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold";
+        btnHadir.className = "bg-black/50 text-gray-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-900";
+      }
+      kemaskiniJadualKehadiran();
+    }
+
+    function kemaskiniJadualKehadiran() {
+      const tbody = document.getElementById("tbodyKehadiran");
+      if (!tbody) return;
+
+      const namaHadirSet = new Set(senaraiPeserta.map(p => p.nama.toLowerCase()));
+      const belumHadirList = SENARAI_RSVP_HADIR.filter(r => !namaHadirSet.has(r.nama.toLowerCase()));
+
+      document.getElementById("totalKehadiranTeks").innerText = senaraiPeserta.length;
+      document.getElementById("totalBelumHadirTeks").innerText = belumHadirList.length;
+      document.getElementById("countTabHadir").innerText = senaraiPeserta.length;
+      document.getElementById("countTabBelum").innerText = belumHadirList.length;
+
+      if (tabKehadiranSemasa === 'hadir') {
+        if (senaraiPeserta.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-gray-500 italic">Belum ada peserta yang daftar masuk.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = senaraiPeserta.map((p, index) => `
+          <tr class="hover:bg-white/5 transition">
+            <td class="p-2.5 text-center text-gray-400">${index + 1}</td>
+            <td class="p-2.5 font-bold text-white">${p.nama}</td>
+            <td class="p-2.5">${p.kategori}</td>
+            <td class="p-2.5">${p.stesen}</td>
+            <td class="p-2.5 text-center font-mono text-emerald-400">${p.masaDaftar || '-'}</td>
+          </tr>
+        `).join('');
+      } else {
+        if (belumHadirList.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-emerald-400 font-semibold">Semua 107 peserta RSVP telah hadir!</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = belumHadirList.map((r, index) => `
+          <tr class="hover:bg-white/5 transition">
+            <td class="p-2.5 text-center text-gray-400">${index + 1}</td>
+            <td class="p-2.5 font-semibold text-gray-200">${r.nama}</td>
+            <td class="p-2.5">${r.kategori}</td>
+            <td class="p-2.5">${r.stesen}</td>
+            <td class="p-2.5 text-center text-orange-400 text-[11px]">Belum Tiba</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function eksportKehadiranCSV() {
+      if (senaraiPeserta.length === 0) {
+        alert("Tiada data kehadiran untuk dieksport.");
+        return;
+      }
+
+      let csv = "Bil,Nama Penuh,Kategori,Stesen,Jenis Daftar,Masa Imbas\n";
+      senaraiPeserta.forEach((p, idx) => {
+        csv += `"${idx + 1}","${p.nama}","${p.kategori}","${p.stesen}","${p.jenisDaftar || 'RSVP'}","${p.masaDaftar || ''}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const pautan = document.createElement("a");
+      pautan.href = URL.createObjectURL(blob);
+      pautan.download = "Senarai_Kehadiran_MPOB_Hebat_2026.csv";
+      pautan.click();
+    }
+
+    /* =========================================================
+       8. PEMASA AUTO TUTUP PENDAFTARAN
+       ========================================================= */
+    function setPemasa(minit) {
+      const masaTamat = Date.now() + (minit * 60 * 1000);
+      db.ref("tetapan/tamatPemasa").set(masaTamat);
+      db.ref("tetapan/pendaftaranBuka").set(true);
+    }
+
+    function batalPemasa() {
+      db.ref("tetapan/tamatPemasa").set(null);
+      if (pemasaInterval) clearInterval(pemasaInterval);
+      document.getElementById("kotakTimer").classList.add("hidden");
+      document.getElementById("btnBatalTimer").classList.add("hidden");
+    }
+
+    function kendalikanPemasaFirebase(tamatMasaMs) {
+      if (!tamatMasaMs) {
+        if (pemasaInterval) clearInterval(pemasaInterval);
+        document.getElementById("kotakTimer").classList.add("hidden");
+        document.getElementById("btnBatalTimer").classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("kotakTimer").classList.remove("hidden");
+      document.getElementById("btnBatalTimer").classList.remove("hidden");
+
+      if (pemasaInterval) clearInterval(pemasaInterval);
+
+      function kemaskiniKira() {
+        const baki = tamatMasaMs - Date.now();
+        if (baki <= 0) {
+          clearInterval(pemasaInterval);
+          document.getElementById("kotakTimer").classList.add("hidden");
+          document.getElementById("btnBatalTimer").classList.add("hidden");
+          db.ref("tetapan/pendaftaranBuka").set(false);
+          db.ref("tetapan/tamatPemasa").set(null);
+          alert("Pemasa tamat: Pendaftaran kehadiran ditutup secara automatik!");
+        } else {
+          const m = Math.floor(baki / 60000);
+          const s = Math.floor((baki % 60000) / 1000);
+          document.getElementById("labelTimer").innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+      }
+
+      kemaskiniKira();
+      pemasaInterval = setInterval(kemaskiniKira, 1000);
+    }
+
+    /* =========================================================
+       9. MOD UJIAN DEMO (+15 SAMPEL DARI SENARAI RSVP)
+       ========================================================= */
+    function janaPesertaDemo() {
+      const namaSediaAda = new Set(senaraiPeserta.map(p => p.nama.toLowerCase()));
+      const bakiBelumHadir = SENARAI_RSVP_HADIR.filter(r => !namaSediaAda.has(r.nama.toLowerCase()));
+      
+      if (bakiBelumHadir.length === 0) {
+        alert("Semua 107 peserta RSVP sudah berada di dalam senarai kehadiran!");
+        return;
+      }
+
+      const sampel = bakiBelumHadir.slice(0, 15);
+      const refPeserta = db.ref("peserta");
+      sampel.forEach(item => {
+        refPeserta.push({
+          nama: item.nama,
+          kategori: item.kategori,
+          stesen: item.stesen,
+          noKakitangan: item.noKakitangan || "",
+          jenisDaftar: "Demo Ujian",
+          masaDaftar: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+        });
+      });
+
+      alert(`${sampel.length} peserta sampel daripada senarai RSVP telah dimasukkan untuk ujian!`);
+    }
+
+    /* =========================================================
+       10. RODA CABUTAN BERTUAH (DENGAN BUNYI DETIKAN & SORAKAN)
+       ========================================================= */
+    function dapatkanPesertaLayak() {
+      const idMenang = new Set(senaraiPemenang.map(p => p.pesertaId || p.nama));
+      return senaraiPeserta.filter(p => !idMenang.has(p.id) && !idMenang.has(p.nama));
+    }
+
+    function lukisRoda() {
+      const canvas = document.getElementById("rodaCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const pusatX = canvas.width / 2;
+      const pusatY = canvas.height / 2;
+      const jejari = pusatX - 15;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const pesertaLayak = dapatkanPesertaLayak();
+      const jumlah = pesertaLayak.length;
+
+      if (jumlah === 0) {
+        ctx.fillStyle = "#07192f";
+        ctx.beginPath();
+        ctx.arc(pusatX, pusatY, jejari, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.strokeStyle = "#00a8cc";
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        ctx.fillStyle = "#f46a06";
+        ctx.font = "bold 16px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Menunggu Daftar Masuk...", pusatX, pusatY);
+        return;
+      }
+
+      const sudutSegmen = (2 * Math.PI) / jumlah;
+
+      for (let i = 0; i < jumlah; i++) {
+        const sudutMula = sudutSemasa + (i * sudutSegmen);
+        const sudutTamat = sudutMula + sudutSegmen;
+
+        ctx.beginPath();
+        ctx.moveTo(pusatX, pusatY);
+        ctx.arc(pusatX, pusatY, jejari, sudutMula, sudutTamat);
+        ctx.fillStyle = warnaSegmen[i % warnaSegmen.length];
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#07192f";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(pusatX, pusatY);
+        ctx.rotate(sudutMula + sudutSegmen / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = jumlah > 80 ? "bold 9px sans-serif" : (jumlah > 40 ? "bold 11px sans-serif" : "bold 13px sans-serif");
+        
+        let label = pesertaLayak[i].nama;
+        if (label.length > 18) label = label.substring(0, 16) + "..";
+        ctx.fillText(label, jejari - 25, 4);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(pusatX, pusatY, 32, 0, 2 * Math.PI);
+      ctx.fillStyle = "#f46a06";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("HEBAT", pusatX, pusatY + 4);
+    }
+
+    function putarRoda() {
+      if (sedangPutar) return;
+
+      const pesertaLayak = dapatkanPesertaLayak();
+      if (pesertaLayak.length === 0) {
+        alert("Tiada nama peserta layak yang tinggal untuk cabutan!");
+        return;
+      }
+
+      if (senaraiPemenang.length >= kuotaHadiah) {
+        alert(`Kuota hadiah sebanyak ${kuotaHadiah} pemenang telah lengkap dicabut!`);
+        return;
+      }
+
+      initAudio();
+      sedangPutar = true;
+      document.getElementById("btnPutar").disabled = true;
+
+      const indeksMenang = Math.floor(Math.random() * pesertaLayak.length);
+      const pemenangTerpilih = pesertaLayak[indeksMenang];
+
+      const jumlah = pesertaLayak.length;
+      const saizSegmen = (2 * Math.PI) / jumlah;
+      const sasaranSudutRelatif = (2 * Math.PI) - (indeksMenang * saizSegmen) - (saizSegmen / 2) - (Math.PI / 2);
+      
+      const pusinganTambahan = (Math.floor(Math.random() * 4) + 6) * (2 * Math.PI);
+      const jumlahPusingan = pusinganTambahan + (sasaranSudutRelatif - (sudutSemasa % (2 * Math.PI)) + 2 * Math.PI);
+
+      const masaMula = performance.now();
+      const durasi = 7000;
+      let segmenTerakhir = Math.floor(sudutSemasa / saizSegmen);
+
+      function animasi(masaSekarang) {
+        const masaBerlalu = masaSekarang - masaMula;
+        const progress = Math.min(masaBerlalu / durasi, 1);
+        const faktor = 1 - Math.pow(1 - progress, 3);
+        sudutSemasa += (jumlahPusingan * faktor) - ((animasi.faktorSebelum || 0) * jumlahPusingan);
+        animasi.faktorSebelum = faktor;
+
+        // Bunyi detikan setiap kali melintasi segmen baharu
+        const segmenSemasa = Math.floor(sudutSemasa / saizSegmen);
+        if (segmenSemasa !== segmenTerakhir) {
+          mainBunyiDetik();
+          segmenTerakhir = segmenSemasa;
+        }
+
+        lukisRoda();
+
+        if (progress < 1) {
+          requestAnimationFrame(animasi);
+        } else {
+          sedangPutar = false;
+          animasi.faktorSebelum = 0;
+          document.getElementById("btnPutar").disabled = false;
+          rekodPemenang(pemenangTerpilih);
+        }
+      }
+
+      requestAnimationFrame(animasi);
+    }
+
+    function rekodPemenang(pemenang) {
+      const giliranKini = senaraiPemenang.length + 1;
+
+      db.ref("pemenang").push({
+        pesertaId: pemenang.id,
+        nama: pemenang.nama,
+        kategori: pemenang.kategori,
+        stesen: pemenang.stesen,
+        giliran: giliranKini,
+        masaMenang: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      // Mainkan melodi fanfare + tepukan
+      mainBunyiKemenangan();
+
+      // Letupan konfeti meriah dari tengah, kiri, dan kanan pentas
+      const warnaTema = ['#f46a06', '#00a8cc', '#22a053', '#1a56b4', '#fbbf24', '#ffffff'];
+      confetti({ particleCount: 130, spread: 80, colors: warnaTema, origin: { y: 0.6 } });
+      setTimeout(() => {
+        confetti({ particleCount: 75, angle: 60, spread: 60, colors: warnaTema, origin: { x: 0.05, y: 0.65 } });
+        confetti({ particleCount: 75, angle: 120, spread: 60, colors: warnaTema, origin: { x: 0.95, y: 0.65 } });
+      }, 260);
+
+      // Reset animasi pop-in kad pemenang
+      const kad = document.getElementById("kadPemenangUtama");
+      kad.classList.remove("kad-pemenang-animasi");
+      void kad.offsetWidth;
+      kad.classList.add("kad-pemenang-animasi");
+
+      document.getElementById("labelCabutanKe").innerText = `CABUTAN BERTUAH #${giliranKini} / ${kuotaHadiah}`;
+      document.getElementById("pemenangNama").innerText = pemenang.nama;
+      document.getElementById("pemenangKategori").innerText = pemenang.kategori;
+      document.getElementById("pemenangStesen").innerText = pemenang.stesen;
+      document.getElementById("modalPemenang").classList.remove("hidden");
+    }
+
+    function tutupModalPemenang() {
+      document.getElementById("modalPemenang").classList.add("hidden");
+    }
+
+    function kemaskiniPaparanPesertaDanRoda() {
+      const layak = dapatkanPesertaLayak();
+      document.getElementById("jumlahLayak").innerText = layak.length;
+      kemaskiniPenunjukKuota();
+      lukisRoda();
+    }
+
+    function kemaskiniPenunjukKuota() {
+      document.getElementById("kaunterPemenang").innerText = `${senaraiPemenang.length} / ${kuotaHadiah}`;
+    }
+
+    function kemaskiniPaparanPemenang() {
+      const kontena = document.getElementById("senaraiPemenang");
+      if (!kontena) return;
+
+      if (senaraiPemenang.length === 0) {
+        kontena.innerHTML = `
+          <div class="text-center py-10 text-gray-500 text-xs italic">
+            Belum ada cabutan dilakukan.<br/>Putar roda untuk memilih pemenang pertama!
+          </div>`;
+        return;
+      }
+
+      kontena.innerHTML = senaraiPemenang.map(p => `
+        <div class="bg-black/40 border border-cyan-500/30 p-2.5 rounded-xl flex items-center justify-between shadow-sm">
+          <div class="flex items-center space-x-2.5">
+            <span class="w-7 h-7 bg-orange-500/20 text-orange-400 border border-orange-400/40 rounded-full flex items-center justify-center font-black text-xs shrink-0">
+              #${p.giliran}
+            </span>
+            <div>
+              <p class="font-bold text-white text-xs">${p.nama}</p>
+              <p class="text-[10px] text-gray-300 leading-tight">${p.kategori} • ${p.stesen}</p>
+            </div>
+          </div>
+          <span class="text-[10px] text-cyan-300 font-mono shrink-0 ml-1">${p.masaMenang || ''}</span>
+        </div>
+      `).reverse().join('');
+    }
+
+    function kemaskiniHadCabutan(nilaiBaru) {
+      const val = parseInt(nilaiBaru);
+      if (val > 0) {
+        kuotaHadiah = val;
+        db.ref("tetapan/kuotaHadiah").set(val);
+        kemaskiniPenunjukKuota();
+      }
+    }
+
+    function tukarStatusPendaftaran() {
+      const statusBaru = !pendaftaranBuka;
+      db.ref("tetapan/pendaftaranBuka").set(statusBaru);
+    }
+
+    function kemaskiniStatusPendaftaranUI() {
+      const btn = document.getElementById("btnTogglePendaftaran");
+      const badge = document.getElementById("badgeStatusPeserta");
+      if (pendaftaranBuka) {
+        btn.className = "bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-0.5 rounded text-[11px] font-bold transition";
+        btn.innerText = "Dibuka";
+        badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2";
+        badge.innerHTML = `<i class="fa-solid fa-signal mr-1.5 animate-pulse"></i> Pendaftaran Kehadiran Dibuka`;
+        document.getElementById("blokCarianRSVP").classList.remove("hidden");
+        document.getElementById("notisTutup").classList.add("hidden");
+      } else {
+        btn.className = "bg-red-600 hover:bg-red-500 text-white px-2.5 py-0.5 rounded text-[11px] font-bold transition";
+        btn.innerText = "Ditutup";
+        badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/30 mb-2";
+        badge.innerHTML = `<i class="fa-solid fa-lock mr-1.5"></i> Pendaftaran Ditutup`;
+        document.getElementById("blokCarianRSVP").classList.add("hidden");
+        document.getElementById("formKehadiranManual").classList.add("hidden");
+        document.getElementById("notisTutup").classList.remove("hidden");
+      }
+    }
+
+    function bukaModalAdmin() {
+      document.getElementById("modalAdmin").classList.remove("hidden");
+      document.getElementById("inputPIN").value = "";
+      document.getElementById("inputPIN").focus();
+    }
+
+    function tutupModalAdmin() {
+      document.getElementById("modalAdmin").classList.add("hidden");
+    }
+
+    function sahkanPIN() {
+      const pin = document.getElementById("inputPIN").value;
+      if (pin === PIN_ADMIN) {
+        initAudio();
+        tutupModalAdmin();
+        document.getElementById("viewPeserta").classList.add("hidden");
+        document.getElementById("viewAdmin").classList.remove("hidden");
+        document.getElementById("btnBukaAdmin").classList.add("hidden");
+        document.getElementById("btnKeluarAdmin").classList.remove("hidden");
+        setTimeout(lukisRoda, 100);
+      } else {
+        alert("Nombor PIN tidak tepat!");
+      }
+    }
+
+    function keluarAdmin() {
+      document.getElementById("viewAdmin").classList.add("hidden");
+      document.getElementById("viewPeserta").classList.remove("hidden");
+      document.getElementById("btnBukaAdmin").classList.remove("hidden");
+      document.getElementById("btnKeluarAdmin").classList.add("hidden");
+    }
+
+    function bukaModalPosterQR() {
+      const urlSebenar = window.location.origin + window.location.pathname;
+      document.getElementById("teksURL").innerText = urlSebenar;
+      
+      const qrcodeContainer = document.getElementById("qrcode");
+      qrcodeContainer.innerHTML = "";
+
+      new QRCode(qrcodeContainer, {
+        text: urlSebenar,
+        width: 200,
+        height: 200,
+        colorDark: "#07192f",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      document.getElementById("modalPosterQR").classList.remove("hidden");
+    }
+
+    function tutupModalPosterQR() {
+      document.getElementById("modalPosterQR").classList.add("hidden");
+    }
+
+    function salinLink() {
+      const url = window.location.origin + window.location.pathname;
+      navigator.clipboard.writeText(url).then(() => {
+        alert("Pautan web telah berjaya disalin!");
+      });
+    }
+
+    function sahPadamSemua() {
+      if (confirm("AMARAN: Adakah anda pasti mahu memadam semua data pendaftaran & senarai pemenang?")) {
+        db.ref("peserta").remove();
+        db.ref("pemenang").remove();
+        db.ref("tetapan/tamatPemasa").set(null);
+        alert("Semua data telah dibersihkan. Sistem kini kembali sifar.");
+      }
+    }
+
+    function eksportCSV() {
+      if (senaraiPemenang.length === 0) {
+        alert("Tiada senarai pemenang untuk dieksport.");
+        return;
+      }
+
+      let csv = "Giliran,Nama Pemenang,Kategori,Stesen,Masa Menang\n";
+      senaraiPemenang.forEach(p => {
+        csv += `"${p.giliran}","${p.nama}","${p.kategori}","${p.stesen}","${p.masaMenang}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const pautan = document.createElement("a");
+      pautan.href = URL.createObjectURL(blob);
+      pautan.download = "Senarai_Pemenang_MPOB_Hebat_2026.csv";
+      pautan.click();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !sedangPutar && !document.getElementById("viewAdmin").classList.contains("hidden")) {
+        if (document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          putarRoda();
+        }
+      }
+    });
+
+    window.onload = () => {
+      kemaskiniCountdownMajlis();
+      lukisRoda();
+    };
+  </script>
+</body>
+</html>
