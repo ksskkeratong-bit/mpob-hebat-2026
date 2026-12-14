@@ -92,8 +92,8 @@
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- ================= BAR NAVIGASI DUA LOGO ================= -->
-  <header class="bg-black/60 backdrop-blur-md border-b border-cyan-500/30 px-3 md:px-6 py-3 sticky top-0 z-40">
+  <!-- ================= BAR NAVIGASI DUA LOGO (TULISAN PUTIH SOLID) ================= -->
+  <header class="bg-black/65 backdrop-blur-md border-b border-cyan-500/30 px-3 md:px-6 py-3 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 md:gap-4">
       
       <!-- LOGO KIRI: LOGO MPOB -->
@@ -103,12 +103,12 @@
         </div>
       </div>
 
-      <!-- BAHAGIAN TENGAH: TAJUK MAJLIS -->
+      <!-- BAHAGIAN TENGAH: TAJUK MAJLIS (PUTIH SOLID) -->
       <div class="text-center flex-grow px-1">
-        <h1 class="text-sm sm:text-lg md:text-2xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-orange-400 to-green-400 uppercase leading-tight drop-shadow">
+        <h1 class="text-sm sm:text-lg md:text-2xl font-black tracking-wide text-white uppercase leading-tight drop-shadow-md">
           MAJLIS KEMUNCAK MPOB HEBAT 2026 | ZON SELATAN 1
         </h1>
-        <p class="text-[11px] sm:text-xs md:text-sm text-cyan-100 font-semibold tracking-wider mt-0.5 hidden sm:block">
+        <p class="text-[11px] sm:text-xs md:text-sm text-cyan-200 font-semibold tracking-wider mt-0.5 hidden sm:block">
           MPOB Keratong • MPOB Segamat • MPOB Tangkak
         </p>
       </div>
@@ -124,7 +124,6 @@
           <span class="hidden md:inline">Urus Setia</span>
         </button>
 
-        <!-- Butang Togol Mod Pentas (Muncul apabila di Mod Admin) -->
         <button id="btnModPentas" onclick="tukarModPentas()" class="hidden bg-cyan-700 hover:bg-cyan-600 text-white px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-lg transition" title="Sembunyi / Papar Bar Kawalan Admin">
           <i id="ikonModPentas" class="fa-solid fa-tv"></i>
           <span class="hidden lg:inline" id="teksModPentas">Mod Pentas</span>
@@ -142,16 +141,6 @@
   <!-- ================= PANDANGAN 1: MOD PESERTA (CHECK-IN RSVP) ================= -->
   <main id="viewPeserta" class="flex-grow flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-kad border-2 border-cyan-500/40 rounded-2xl p-5 sm:p-6 shadow-2xl relative">
-      
-      <!-- Sepanduk Dua Logo Besar di Muka Depan Pendaftaran -->
-      <div class="flex items-center justify-center gap-5 mb-4">
-        <div class="w-24 h-24 rounded-full bg-white p-1.5 border-[3px] border-cyan-400 flex items-center justify-center shadow-lg overflow-hidden">
-          <img src="Logo MPOB.png" alt="Logo MPOB" class="w-full h-full object-contain scale-105" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_MPOB.svg/512px-Logo_MPOB.svg.png'" />
-        </div>
-        <div class="w-24 h-24 rounded-full bg-white p-1.5 border-[3px] border-orange-400 flex items-center justify-center shadow-lg overflow-hidden">
-          <img src="Logo MPOB HEBAT@4x.png" alt="Logo MPOB Hebat" class="w-full h-full object-contain scale-105" />
-        </div>
-      </div>
 
       <!-- Kad Maklumat Acara & Lokasi -->
       <div class="bg-black/45 border border-cyan-500/30 rounded-xl p-3.5 mb-4 text-center">
@@ -196,7 +185,7 @@
         <span id="badgeStatusPeserta" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2">
           <i class="fa-solid fa-signal mr-1.5 animate-pulse"></i> Pendaftaran Kehadiran Dibuka
         </span>
-        <h2 class="text-lg sm:text-xl font-bold text-cyan-300">Daftar Masuk Kehadiran (RSVP)</h2>
+        <h2 class="text-lg sm:text-xl font-bold text-white">Daftar Masuk Kehadiran (RSVP)</h2>
         <p class="text-xs text-gray-300 mt-0.5">Cari dan pilih nama anda untuk masuk ke Roda Cabutan Bertuah</p>
       </div>
 
@@ -317,7 +306,7 @@
   <!-- ================= PANDANGAN 2: MOD PENTAS & ADMIN ================= -->
   <main id="viewAdmin" class="hidden flex-grow p-4 md:p-6 max-w-7xl mx-auto w-full">
     
-    <!-- Bar Kawalan Pentas (Boleh disembunyikan semasa Mod Pentas Penuh) -->
+    <!-- Bar Kawalan Pentas -->
     <div id="barKawalanAdmin" class="bg-black/60 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-4 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
       
       <!-- Tetapan Kuota Hadiah (3/12) -->
@@ -394,7 +383,7 @@
       <div class="lg:col-span-8 bg-kad border-2 border-cyan-500/40 rounded-3xl p-6 shadow-2xl flex flex-col items-center relative">
         <div class="flex items-center justify-between w-full mb-3">
           <div>
-            <h2 class="text-xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-orange-400">RODA CABUTAN BERTUAH</h2>
+            <h2 class="text-xl md:text-2xl font-black text-white">RODA CABUTAN BERTUAH</h2>
             <p class="text-xs text-gray-300">Tekan butang atau klik Tetikus Wayarles / Spacebar untuk memutar roda</p>
           </div>
           <div class="text-right">
@@ -466,7 +455,6 @@
         </button>
       </div>
 
-      <!-- Tab Pilihan: Dari RSVP atau Walk-in -->
       <div class="flex gap-2 mb-4">
         <button type="button" id="tabAdminRSVP" onclick="tukarTabAdminTambah('rsvp')" class="flex-1 bg-cyan-600 text-white py-1.5 rounded-lg text-xs font-bold">
           Pilih Senarai RSVP
@@ -476,7 +464,6 @@
         </button>
       </div>
 
-      <!-- Panel A: Carian Pantas RSVP untuk Admin -->
       <div id="panelAdminRSVP" class="space-y-3">
         <input type="text" id="inputAdminCariRSVP" oninput="tapisAdminRSVP(this.value)" placeholder="Taip nama atau no. kakitangan..."
           class="w-full bg-black/50 border border-cyan-700 rounded-xl px-3.5 py-2 text-xs focus:border-orange-400 focus:outline-none" />
@@ -485,7 +472,6 @@
         </div>
       </div>
 
-      <!-- Panel B: Borang Walk-in Admin -->
       <form id="panelAdminManual" onsubmit="simpanPesertaAdminManual(event)" class="hidden space-y-3">
         <div>
           <label class="block text-xs text-gray-300 mb-1">Nama Penuh *</label>
@@ -515,7 +501,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL SENARAI KEHADIRAN (HADIR & BELUM HADIR) ================= -->
+  <!-- ================= MODAL SENARAI KEHADIRAN ================= -->
   <div id="modalKehadiran" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-kad border border-cyan-500/40 rounded-3xl p-6 max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl relative">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-cyan-800">
@@ -539,7 +525,6 @@
         </div>
       </div>
 
-      <!-- Tab Pilihan Paparan Jadual -->
       <div class="flex gap-2 mt-3">
         <button id="tabSudahHadir" onclick="tukarTabKehadiran('hadir')" class="bg-cyan-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
           Sudah Check-In (<span id="countTabHadir">0</span>)
