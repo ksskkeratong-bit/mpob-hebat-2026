@@ -179,6 +179,13 @@
             </div>
           </div>
         </div>
+
+        <!-- Butang Pop-Up Tentatif Program -->
+        <button type="button" onclick="bukaModalTentatif()"
+          class="mt-3 w-full bg-cyan-600/30 hover:bg-cyan-600/60 border border-cyan-400/60 text-cyan-100 text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-2 shadow">
+          <i class="fa-regular fa-rectangle-list text-orange-400"></i>
+          <span>Lihat Tentatif Program</span>
+        </button>
       </div>
 
       <div class="text-center mb-4">
@@ -200,11 +207,9 @@
               class="w-full bg-black/50 border border-cyan-700 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:border-orange-400 focus:outline-none" />
           </div>
 
-          <!-- Keputusan Carian Dropdown -->
           <div id="senaraiHasilCarian" class="mt-1.5 max-h-48 overflow-y-auto bg-slate-900/95 border border-cyan-600/50 rounded-xl divide-y divide-cyan-950 shadow-xl hidden"></div>
         </div>
 
-        <!-- Kad Pengesahan Peserta Terpilih -->
         <div id="kadPesertaTerpilih" class="hidden bg-cyan-950/70 border border-cyan-400/50 rounded-xl p-3.5 space-y-2">
           <div class="flex items-start justify-between">
             <div>
@@ -306,10 +311,8 @@
   <!-- ================= PANDANGAN 2: MOD PENTAS & ADMIN ================= -->
   <main id="viewAdmin" class="hidden flex-grow p-4 md:p-6 max-w-7xl mx-auto w-full">
     
-    <!-- Bar Kawalan Pentas -->
     <div id="barKawalanAdmin" class="bg-black/60 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-4 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
       
-      <!-- Tetapan Kuota Hadiah (3/12) -->
       <div class="md:col-span-3 flex items-center space-x-3 bg-black/40 p-2.5 rounded-xl border border-cyan-900">
         <div class="w-9 h-9 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg shrink-0">
           <i class="fa-solid fa-gift"></i>
@@ -324,7 +327,6 @@
         </div>
       </div>
 
-      <!-- Kawalan Pendaftaran & Pemasa (4/12) -->
       <div class="md:col-span-4 bg-black/40 p-2.5 rounded-xl border border-cyan-900 flex flex-col justify-center">
         <div class="flex items-center justify-between mb-1.5">
           <div class="flex items-center space-x-2">
@@ -352,7 +354,6 @@
         </div>
       </div>
 
-      <!-- Butang Pengurusan Peserta, Kehadiran, Bunyi, QR & Reset (5/12) -->
       <div class="md:col-span-5 flex items-center justify-end flex-wrap gap-1.5">
         <button id="btnToggleBunyi" onclick="tukarBunyi()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 shadow" title="Hidup/Matikan Kesan Bunyi">
           <i id="ikonBunyi" class="fa-solid fa-volume-high"></i>
@@ -378,7 +379,6 @@
       </div>
     </div>
 
-    <!-- Bahagian Roda & Pemenang -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-8 bg-kad border-2 border-cyan-500/40 rounded-3xl p-6 shadow-2xl flex flex-col items-center relative">
         <div class="flex items-center justify-between w-full mb-3">
@@ -392,7 +392,7 @@
           </div>
         </div>
 
-        <!-- Pilihan Label Pusingan Hadiah -->
+        <!-- 5 Kategori Hadiah Rasmi -->
         <div class="w-full max-w-sm mb-2 flex items-center justify-center gap-2 bg-black/40 border border-cyan-800/80 rounded-xl px-3 py-1.5">
           <span class="text-[11px] text-cyan-300 font-semibold shrink-0"><i class="fa-solid fa-tag mr-1"></i>Kategori Hadiah:</span>
           <select id="pilihKategoriHadiah" class="bg-transparent text-xs font-bold text-orange-400 focus:outline-none cursor-pointer">
@@ -558,6 +558,33 @@
     </div>
   </div>
 
+  <!-- ================= MODAL TENTATIF PROGRAM ================= -->
+  <div id="modalTentatif" onclick="if(event.target===this) tutupModalTentatif()"
+    class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-kad border-2 border-cyan-500/50 rounded-2xl p-3 sm:p-4 max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl relative">
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-cyan-800">
+        <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-regular fa-calendar-days text-orange-400"></i>
+          <span>Tentatif Program</span>
+        </h3>
+        <button type="button" onclick="tutupModalTentatif()" class="text-gray-300 hover:text-white text-xl px-2 leading-none">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="overflow-auto flex-grow rounded-xl bg-black/40 border border-cyan-900/60 flex items-center justify-center">
+        <img src="tentatif.jpeg" alt="Tentatif Program Majlis Kemuncak MPOB Hebat 2026"
+          class="w-full h-auto max-h-[72vh] object-contain rounded-lg"
+          onerror="this.parentElement.innerHTML='<p class=\'p-6 text-xs text-amber-300 text-center\'>Gambar <strong>tentatif.jpeg</strong> belum dijumpai di GitHub. Sila pastikan nama fail tepat (huruf kecil).</p>'" />
+      </div>
+
+      <button type="button" onclick="tutupModalTentatif()"
+        class="mt-3 w-full bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-xl text-xs font-semibold transition">
+        Tutup
+      </button>
+    </div>
+  </div>
+
   <!-- ================= MODAL POSTER QR CODE ================= -->
   <div id="modalPosterQR" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white text-gray-900 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl relative">
@@ -614,7 +641,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL PEMENANG BERTUAH (ANIMASI MERIAH) ================= -->
+  <!-- ================= MODAL PEMENANG BERTUAH (DENGAN BUTANG TIADA / PUTAR SEMULA) ================= -->
   <div id="modalPemenang" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div id="kadPemenangUtama" class="bg-kad border-[3px] border-amber-400 rounded-3xl p-6 md:p-9 max-w-md w-full text-center relative kad-pemenang-animasi">
       <div class="flex justify-center items-center gap-2 text-amber-400 text-xs mb-2">
@@ -635,9 +662,14 @@
       <p id="pemenangKategori" class="text-sm font-bold text-cyan-300">Staf MPOB</p>
       <p id="pemenangStesen" class="text-xs text-gray-200 mt-0.5">MPOB Keratong</p>
 
-      <button onclick="tutupModalPemenang()" class="mt-7 w-full btn-jingga font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition text-sm tracking-wide">
-        <i class="fa-solid fa-check mr-1.5"></i> SIMPAN & TERUSKAN
-      </button>
+      <div class="mt-7 flex flex-col gap-2.5">
+        <button onclick="sahkanSimpanPemenang()" class="w-full btn-jingga font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition text-sm tracking-wide">
+          <i class="fa-solid fa-check mr-1.5"></i> SIMPAN & TERUSKAN
+        </button>
+        <button onclick="tiadaPutarSemula()" class="w-full bg-red-900/70 hover:bg-red-700 border border-red-500/50 text-red-100 font-bold py-2.5 rounded-xl transition text-xs tracking-wide">
+          <i class="fa-solid fa-user-xmark mr-1.5"></i> TIADA / PULANG AWAL (PUTAR SEMULA)
+        </button>
+      </div>
     </div>
   </div>
 
@@ -775,6 +807,8 @@
 
     let senaraiPeserta = [];
     let senaraiPemenang = [];
+    let senaraiTidakHadirCabutan = [];
+    let calonPemenangSemasa = null;
     let pesertaDipilihRSVP = null;
     let tabKehadiranSemasa = 'hadir';
     let kuotaHadiah = 50;
@@ -950,6 +984,17 @@
         senaraiPemenang.sort((a,b) => a.giliran - b.giliran);
       }
       kemaskiniPaparanPemenang();
+      kemaskiniPaparanPesertaDanRoda();
+    });
+
+    db.ref("dikecualikan").on("value", (snapshot) => {
+      senaraiTidakHadirCabutan = [];
+      const data = snapshot.val();
+      if (data) {
+        Object.keys(data).forEach(id => {
+          senaraiTidakHadirCabutan.push(data[id]);
+        });
+      }
       kemaskiniPaparanPesertaDanRoda();
     });
 
@@ -1418,7 +1463,8 @@
        ========================================================= */
     function dapatkanPesertaLayak() {
       const idMenang = new Set(senaraiPemenang.map(p => p.pesertaId || p.nama));
-      return senaraiPeserta.filter(p => !idMenang.has(p.id) && !idMenang.has(p.nama));
+      const idKecuali = new Set(senaraiTidakHadirCabutan.map(p => p.pesertaId || p.nama));
+      return senaraiPeserta.filter(p => !idMenang.has(p.id) && !idMenang.has(p.nama) && !idKecuali.has(p.id) && !idKecuali.has(p.nama));
     }
 
     function lukisRoda() {
@@ -1545,18 +1591,18 @@
           sedangPutar = false;
           animasi.faktorSebelum = 0;
           document.getElementById("btnPutar").disabled = false;
-          rekodPemenang(pemenangTerpilih);
+          paparCalonPemenang(pemenangTerpilih);
         }
       }
 
       requestAnimationFrame(animasi);
     }
 
-    function rekodPemenang(pemenang) {
+    function paparCalonPemenang(pemenang) {
       const giliranKini = senaraiPemenang.length + 1;
       const jenisHadiah = document.getElementById("pilihKategoriHadiah").value;
 
-      db.ref("pemenang").push({
+      calonPemenangSemasa = {
         pesertaId: pemenang.id,
         nama: pemenang.nama,
         kategori: pemenang.kategori,
@@ -1564,7 +1610,7 @@
         jenisHadiah: jenisHadiah,
         giliran: giliranKini,
         masaMenang: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
-      });
+      };
 
       mainBunyiKemenangan();
 
@@ -1588,14 +1634,30 @@
       document.getElementById("modalPemenang").classList.remove("hidden");
     }
 
-    function padamPemenang(id, nama) {
-      if (confirm(`Batalkan kemenangan "${nama}"? (Nama ini akan kembali ke roda untuk cabutan semula jika masih hadir).`)) {
-        db.ref("pemenang/" + id).remove();
+    function sahkanSimpanPemenang() {
+      if (calonPemenangSemasa) {
+        db.ref("pemenang").push(calonPemenangSemasa);
+        calonPemenangSemasa = null;
       }
+      document.getElementById("modalPemenang").classList.add("hidden");
     }
 
-    function tutupModalPemenang() {
+    function tiadaPutarSemula() {
+      if (calonPemenangSemasa) {
+        db.ref("dikecualikan").push({
+          pesertaId: calonPemenangSemasa.pesertaId,
+          nama: calonPemenangSemasa.nama,
+          sebab: "Tiada di dewan / Pulang awal"
+        });
+        calonPemenangSemasa = null;
+      }
       document.getElementById("modalPemenang").classList.add("hidden");
+    }
+
+    function padamPemenang(id, nama) {
+      if (confirm(`Batalkan kemenangan "${nama}"? (Nama ini akan dikeluarkan daripada senarai pemenang dan dikembalikan ke roda).`)) {
+        db.ref("pemenang/" + id).remove();
+      }
     }
 
     function kemaskiniPaparanPesertaDanRoda() {
@@ -1679,7 +1741,7 @@
     }
 
     /* =========================================================
-       12. KAWALAN MOD ADMIN, MOD PENTAS & POSTER QR
+       12. KAWALAN MOD ADMIN, MOD PENTAS, TENTATIF & POSTER QR
        ========================================================= */
     function tukarModPentas() {
       modPentasAktif = !modPentasAktif;
@@ -1732,6 +1794,14 @@
       document.getElementById("btnKeluarAdmin").classList.add("hidden");
     }
 
+    function bukaModalTentatif() {
+      document.getElementById("modalTentatif").classList.remove("hidden");
+    }
+
+    function tutupModalTentatif() {
+      document.getElementById("modalTentatif").classList.add("hidden");
+    }
+
     function bukaModalPosterQR() {
       const urlSebenar = window.location.origin + window.location.pathname;
       document.getElementById("teksURL").innerText = urlSebenar;
@@ -1763,10 +1833,11 @@
     }
 
     function sahPadamSemua() {
-      const pengesahan = prompt("AMARAN KESELAMATAN: Tindakan ini akan memadam SEMUA data kehadiran dan senarai pemenang.\n\nSila masukkan nombor PIN (2026) untuk mengesahkan:");
+      const pengesahan = prompt("AMARAN KESELAMATAN: Tindakan ini akan memadam SEMUA data kehadiran, senarai pemenang, dan senarai dikecualikan.\n\nSila masukkan nombor PIN (2026) untuk mengesahkan:");
       if (pengesahan === PIN_ADMIN) {
         db.ref("peserta").remove();
         db.ref("pemenang").remove();
+        db.ref("dikecualikan").remove();
         db.ref("tetapan/tamatPemasa").set(null);
         alert("Semua data telah dibersihkan. Sistem kini kembali sifar.");
       } else if (pengesahan !== null) {
