@@ -641,6 +641,25 @@
     </div>
   </div>
 
+  <!-- ================= MODAL PENGESAHAN PADAM SEMUA (PIN DISOROK) ================= -->
+  <div id="modalPadamSemua" onclick="if(event.target===this) tutupModalPadamSemua()" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-kad border-2 border-red-500/60 rounded-2xl p-6 max-w-xs w-full shadow-2xl text-center">
+      <div class="w-12 h-12 bg-red-500/20 text-red-400 border border-red-400 rounded-full flex items-center justify-center mx-auto text-xl mb-3">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-base font-bold text-white mb-1">Sahkan Padam Semua Data</h3>
+      <p class="text-xs text-red-200/90 mb-4">Tindakan ini akan memadam semua rekod kehadiran &amp; pemenang. Masukkan PIN keselamatan:</p>
+
+      <input type="password" id="inputPINPadam" placeholder="••••" maxlength="6"
+        class="w-full bg-black/60 border border-red-500/60 rounded-xl px-3 py-2 text-center text-lg tracking-widest text-red-300 mb-4 focus:outline-none focus:border-red-400" />
+
+      <div class="flex gap-2">
+        <button onclick="tutupModalPadamSemua()" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-xl text-xs">Batal</button>
+        <button onclick="sahkanPadamSemuaData()" class="flex-1 bg-red-600 hover:bg-red-500 font-bold text-white py-2 rounded-xl text-xs">Padam</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL PEMENANG BERTUAH (DENGAN BUTANG TIADA / PUTAR SEMULA) ================= -->
   <div id="modalPemenang" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div id="kadPemenangUtama" class="bg-kad border-[3px] border-amber-400 rounded-3xl p-6 md:p-9 max-w-md w-full text-center relative kad-pemenang-animasi">
@@ -1909,16 +1928,29 @@
     }
 
     function sahPadamSemua() {
-      const pengesahan = prompt("AMARAN KESELAMATAN: Tindakan ini akan memadam SEMUA data kehadiran, senarai pemenang, dan senarai dikecualikan.\n\nSila masukkan nombor PIN (2026) untuk mengesahkan:");
+      document.getElementById("inputPINPadam").value = "";
+      document.getElementById("modalPadamSemua").classList.remove("hidden");
+      document.getElementById("inputPINPadam").focus();
+    }
+
+    function tutupModalPadamSemua() {
+      document.getElementById("modalPadamSemua").classList.add("hidden");
+    }
+
+    function sahkanPadamSemuaData() {
+      const pengesahan = document.getElementById("inputPINPadam").value;
       if (pengesahan === PIN_ADMIN) {
         db.ref("peserta").remove();
         db.ref("pemenang").remove();
         db.ref("dikecualikan").remove();
         db.ref("kawalanPutaran").remove();
         db.ref("tetapan/tamatPemasa").set(null);
+        tutupModalPadamSemua();
         alert("Semua data telah dibersihkan. Sistem kini kembali sifar.");
-      } else if (pengesahan !== null) {
-        alert("Nombor PIN salah. Data tidak dipadam.");
+      } else {
+        alert("Nombor PIN tidak tepat. Data tidak dipadam.");
+        document.getElementById("inputPINPadam").value = "";
+        document.getElementById("inputPINPadam").focus();
       }
     }
 
@@ -1941,6 +1973,34 @@
     }
 
     window.addEventListener("keydown", (e) => {
+      const modalPemenang = document.getElementById("modalPemenang");
+      const modalPadam = document.getElementById("modalPadamSemua");
+
+      // Pintasan dalam Kad Pemenang: Enter = Simpan, Escape = Tiada / Putar Semula
+      if (modalPemenang && !modalPemenang.classList.contains("hidden")) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          sahkanSimpanPemenang();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          tiadaPutarSemula();
+        }
+        return;
+      }
+
+      // Pintasan dalam Modal Padam: Enter = Sahkan, Escape = Batal
+      if (modalPadam && !modalPadam.classList.contains("hidden")) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          sahkanPadamSemuaData();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          tutupModalPadamSemua();
+        }
+        return;
+      }
+
+      // Pintasan Spacebar untuk Putar Roda
       if (e.code === "Space" && !sedangPutar && !document.getElementById("viewAdmin").classList.contains("hidden")) {
         const aktif = document.activeElement.tagName;
         if (aktif !== "INPUT" && aktif !== "SELECT") {
